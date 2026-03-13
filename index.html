@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11В Анги Portal</title>
+
+<style>
+:root {
+  --blue:#3b82f6;
+  --red:#ef4444;
+  --green:#10b981;
+  --yellow:#facc15;
+  --dark:#0f172a;
+  --panel:#1e293b;
+  --light:#e5f0ff;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:white;
+  min-height:100vh;
+  background: linear-gradient(to top,#1e3a8a,#3b82f6,#93c5fd);
+}
+
+/* LOGIN */
+#loginPage{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.loginBox{
+  background: rgba(15,23,42,0.85);
+  padding:35px;
+  border-radius:14px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+input{
+  width:95%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:none;
+}
+
+button{
+  padding:10px 16px;
+  border:none;
+  border-radius:6px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{opacity:.9}
+
+/* DASHBOARD */
+#dashboard{display:none;padding:20px;text-align:center}
+
+#welcome{
+  font-size:28px;
+  color:#60a5fa;
+  font-weight:bold;
+}
+
+#dayGreet{
+  margin:10px 0 20px 0;
+  font-size:18px;
+}
+
+.menu{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.card{
+  background: rgba(15,23,42,.8);
+  padding:20px;
+  border-radius:12px;
+  width:160px;
+  cursor:pointer;
+}
+
+/* SCHEDULE */
+#schedule{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.dayRow{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap; /* mobile-д ухаалаг хувиргах */
+}
+
+.dayTitle{
+  width:100%;
+  text-align:left;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+.cell{
+  flex:1;
+  padding:10px;
+  border-radius:6px;
+  text-align:center;
+  transition: all 0.3s;
+}
+
+.cell:hover{
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.2);
+}
+
+/* Color coding */
+.monhol {background:#ef4444;}
+.mat {background:#3b82f6;}
+.biolog {background:#10b981;}
+.angli {background:#facc15;}
+.other {background:#6b7280;}
+
+/* Favorite subject highlight example */
+.favorite{
+  font-weight:bold;
+  text-decoration:underline;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .dayRow{flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<div class="loginBox">
+<h2>11В Анги Нэвтрэх</h2>
+
+<input id="username" placeholder="Нэвтрэх нэр"/>
+<input id="password" type="password" placeholder="Password"/>
+
+<button onclick="login()">Нэвтрэх</button>
+<p id="error" style="color:red"></p>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<h1 id="welcome"></h1>
+<div id="dayGreet"></div>
+
+<div class="menu">
+<div class="card" onclick="showSection('schedule')">📅<br>Хичээлийн хуваарь</div>
+<div class="card">⏳<br>Coming Soon</div>
+</div>
+
+<!-- SCHEDULE -->
+<div id="schedule" class="section">
+
+<div class="dayRow">
+  <div class="dayTitle">Даваа</div>
+  <div class="cell monhol">Монгол хэл</div>
+  <div class="cell biolog">Биологи</div>
+  <div class="cell mat favorite">Математик</div>
+  <div class="cell angli">Англи хэл</div>
+</div>
+
+<div class="dayRow">
+  <div class="dayTitle">Мягмар</div>
+  <div class="cell mat">Математик</div>
+  <div class="cell monhol">Монгол хэл</div>
+  <div class="cell biolog">Биологи</div>
+  <div class="cell angli">Англи хэл</div>
+</div>
+
+<div class="dayRow">
+  <div class="dayTitle">Лхагва</div>
+  <div class="cell biolog">Биологи</div>
+  <div class="cell mat">Математик</div>
+  <div class="cell other">Нийгэм</div>
+  <div class="cell other">Coming Soon</div>
+</div>
+
+<div class="dayRow">
+  <div class="dayTitle">Пүрэв</div>
+  <div class="cell monhol">Монгол хэл</div>
+  <div class="cell mat">Математик</div>
+  <div class="cell angli">Англи хэл</div>
+  <div class="cell other">Coming Soon</div>
+</div>
+
+<div class="dayRow">
+  <div class="dayTitle">Баасан</div>
+  <div class="cell biolog">Биологи</div>
+  <div class="cell mat">Математик</div>
+  <div class="cell angli">Англи хэл</div>
+  <div class="cell other">Coming Soon</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* USERS */
+const users=[
+"С. Лхам","Азбаяр","Аззаяа","Алтаншагай","Алунгоо","Амаржаргал","Амин-Эрдэнэ",
+"Анударь","Анхбат","Баттулга","Батцэцэг","Даваажаргал","Дэмбэрэл","Ирмүүн",
+"Лхагважаргал","Мөнхбилэг","Мөнхзаяа","Мөнхжин","Мөнххүслэн","Мөнхдэлгэр",
+"Насандэлгэр","Мөнхчимэг","Номин","Номингоо","Номин-Эрдэнэ","Одонтунгалаг",
+"Оюунболор","Сайханбаяр","Санчирмаа","Соёмбо","Төгсбилгүүн","Тэргэлсаран",
+"Халиун","Ханхүслэн","Хувьтөгөлдөр","Чингүүн","Эгшиг","Энхболор","Энхзаяа",
+"Энхмөнх","Энххүслэн","Эрхлэн","Эрххулан","Өсөхбаяр","Золбаяр","Уранзаяа","Хулан"
+]
+
+/* LOGIN */
+function login(){
+let u=document.getElementById("username").value
+let p=document.getElementById("password").value
+if(users.includes(u) && p==="1234"){
+document.getElementById("loginPage").style.display="none"
+document.getElementById("dashboard").style.display="block"
+
+let now=new Date()
+let hour=now.getHours()
+let greet="Танд энэ өдрийн мэнд хүргэе"
+if(hour<12) greet="Өглөөний мэнд"
+else if(hour<18) greet="Өдрийн мэнд"
+else greet="Оройн мэнд"
+
+document.getElementById("welcome").innerText="Сайн байна уу эрхэм "+u
+document.getElementById("dayGreet").innerText=greet
+
+}else{
+document.getElementById("error").innerText="Нэвтрэх мэдээлэл буруу"
+}
+}
+
+/* MENU */
+function showSection(id){
+document.querySelectorAll(".section").forEach(s=>s.style.display="none")
+document.getElementById(id).style.display="block"
+}
+
+</script>
+
+</body>
+</html>
